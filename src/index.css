@@ -1,0 +1,154 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+
+  --color-paper: #f7f3ec;
+  --color-ink: #1b1712;
+
+  --color-ember-50: #fdf2ed;
+  --color-ember-100: #fbe2d7;
+  --color-ember-200: #f6c2ac;
+  --color-ember-300: #ef9d7c;
+  --color-ember-400: #e7744c;
+  --color-ember-500: #e1502b;
+  --color-ember-600: #c93f1d;
+  --color-ember-700: #a63217;
+  --color-ember-800: #842915;
+  --color-ember-900: #6b2313;
+
+  --color-moss-50: #eef5f1;
+  --color-moss-100: #d8e9e0;
+  --color-moss-500: #3d7a68;
+  --color-moss-600: #2f5d50;
+  --color-moss-700: #264a40;
+
+  --shadow-soft: 0 1px 2px rgba(27, 23, 18, 0.04),
+    0 12px 28px -18px rgba(27, 23, 18, 0.32);
+  --shadow-card: 0 1px 3px rgba(27, 23, 18, 0.05),
+    0 20px 44px -26px rgba(27, 23, 18, 0.42);
+  --shadow-pop: 0 18px 46px -14px rgba(27, 23, 18, 0.34);
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-in: fade-in 0.3s ease both;
+  --animate-pop: pop 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-shimmer: shimmer 1.7s linear infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.965) translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -420px 0;
+  }
+  100% {
+    background-position: 420px 0;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-paper);
+  background-image: radial-gradient(
+      1100px 520px at 8% -12%,
+      rgba(225, 80, 43, 0.1),
+      transparent 62%
+    ),
+    radial-gradient(
+      900px 480px at 96% -6%,
+      rgba(61, 122, 104, 0.12),
+      transparent 58%
+    );
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #f6c2ac;
+  color: #4a1a0c;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d8cfbf transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #d8cfbf;
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #bfb3a0;
+}
+
+/* display type: editorial serif for titles, wordmark and big numbers */
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+}
+
+.skeleton {
+  background-image: linear-gradient(
+    90deg,
+    #ece5d9 0px,
+    #f6f1e8 130px,
+    #ece5d9 260px
+  );
+  background-size: 820px 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* kept from the original template: NavLink active state */
+.active {
+  background-color: white;
+}
