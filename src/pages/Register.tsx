@@ -88,7 +88,7 @@ export default function Register() {
             <input
               {...register("name")}
               type="text"
-              placeholder="Yousef Rezk"
+              placeholder="Full Name"
               className={fieldClass}
             />
             {errors.name && (
@@ -103,7 +103,7 @@ export default function Register() {
             <input
               {...register("username")}
               type="text"
-              placeholder="yousef_rezk"
+              placeholder="User Name"
               className={fieldClass}
             />
             {errors.username && (
