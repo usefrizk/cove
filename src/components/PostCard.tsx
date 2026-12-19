@@ -155,7 +155,7 @@ export default function PostCard({
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(
-        `${window.location.origin}/postDetails/${data.id}`,
+        `${window.location.origin}${import.meta.env.BASE_URL}postDetails/${data.id}`,
       );
       toast.success("Link copied");
     } catch {

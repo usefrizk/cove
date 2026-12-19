@@ -32,7 +32,7 @@ api.interceptors.response.use(
       localStorage.removeItem("UserToken");
       localStorage.removeItem("TokenType");
       localStorage.removeItem("UserData");
-      window.location.assign("/login");
+      window.location.assign(`${import.meta.env.BASE_URL}login`);
     }
 
     return Promise.reject(error);

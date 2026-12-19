@@ -30,6 +30,9 @@ function NotFound() {
   );
 }
 
+// the app is served from /cove/ on GitHub Pages and from / locally
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "") || "/";
+
 const router = createBrowserRouter([
   {
     element: (
@@ -58,7 +61,7 @@ const router = createBrowserRouter([
       { path: "*", element: <NotFound /> },
     ],
   },
-]);
+], { basename: basePath });
 
 export default function App() {
   return <RouterProvider router={router} />;

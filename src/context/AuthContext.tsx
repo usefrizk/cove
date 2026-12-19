@@ -56,7 +56,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(() => {
     clearSession();
     setUser(null);
-    window.location.assign("/login");
+    window.location.assign(`${import.meta.env.BASE_URL}login`);
   }, []);
 
   useEffect(() => {

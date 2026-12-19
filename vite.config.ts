@@ -3,12 +3,11 @@ import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react(),
-    tailwindcss(),
-
-  ],
-  server:{
-    port:5173,
-  }
-})
+export default defineConfig(({ mode }) => ({
+  // GitHub Pages serves a project site from /cove/, the dev server stays at /
+  base: mode === 'production' ? '/cove/' : '/',
+  plugins: [react(), tailwindcss()],
+  server: {
+    port: 5173,
+  },
+}))
